@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dfag756hqjj3p"]
+
+[ext_resource type="Script" uid="uid://jorg2dhup8vf" path="res://scripts/map_screen.gd" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://dmbeds4cbejs0" path="res://locations/map_bg.png" id="2_3lmvi"]
+
+[node name="MapScreen" type="Control" unique_id=58391876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_map")
+
+[node name="Background" type="TextureRect" parent="." unique_id=128648025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_3lmvi")
+expand_mode = 1
+
+[node name="MapArea" type="Control" parent="." unique_id=1626946128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LinesDrawer" type="Control" parent="MapArea" unique_id=549880364]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NodesContainer" type="Control" parent="MapArea" unique_id=2070986805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="." unique_id=562690137]
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -250.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="InfoPanel" unique_id=1659874463]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="InfoPanel/MarginContainer" unique_id=1021994649]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="CourseLabel" type="Label" parent="InfoPanel/MarginContainer/VBox" unique_id=595720083]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Курс"
+
+[node name="TitleLabel" type="Label" parent="InfoPanel/MarginContainer/VBox" unique_id=365195126]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Название узла"
+
+[node name="DescLabel" type="Label" parent="InfoPanel/MarginContainer/VBox" unique_id=1714610047]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Описание..."
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="InfoPanel/MarginContainer/VBox" unique_id=1840303758]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Запустить"
+
+[node name="CuratorBar" type="PanelContainer" parent="." unique_id=97749789]
+custom_minimum_size = Vector2(850, 65)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -425.0
+offset_top = -80.0
+offset_right = 425.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="CuratorBar" unique_id=1282349858]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 10
+
+[node name="CuratorStatus" type="Label" parent="CuratorBar/Margin" unique_id=1926534417]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Рома: Жми на первую точку. Посмотрим, как ты справляешься со стартом."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=2051181710]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 581.0
+offset_right = -28.511108
+offset_bottom = 691.0
+grow_horizontal = 2
+
+[node name="BtnMenu" type="Button" parent="TopBar" unique_id=1969821947]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.4392157, 0.53333336, 0.60784316, 1)
+theme_override_colors/font_hover_color = Color(0.2509804, 0.8784314, 0.8156863, 1)
+text = " ← В МЕНЮ"
+flat = true

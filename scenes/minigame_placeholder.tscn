@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b8qkko41gnto2"]
+
+[ext_resource type="Script" uid="uid://da154rp64jgk1" path="res://scripts/minigame_placeholder.gd" id="1_script"]
+
+[node name="MinigamePlaceholder" type="Control" unique_id=1588753081]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2096668138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 1)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1211615991]
+custom_minimum_size = Vector2(700, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -200.0
+offset_right = 350.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1602348748]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Panel/VBox" unique_id=1819304540]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Название испытания"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="Panel/VBox" unique_id=2070167491]
+custom_minimum_size = Vector2(600, 80)
+layout_mode = 2
+text = "Описание логической задачи."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="Panel/VBox" unique_id=1085444824]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox" unique_id=147501322]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CompleteButton" type="Button" parent="Panel/VBox/Buttons" unique_id=588067174]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+text = "Отметить выполненным"
+
+[node name="FailButton" type="Button" parent="Panel/VBox/Buttons" unique_id=1926743592]
+custom_minimum_size = Vector2(140, 45)
+layout_mode = 2
+text = "Тест ошибки"
+
+[node name="BackButton" type="Button" parent="Panel/VBox/Buttons" unique_id=178286262]
+custom_minimum_size = Vector2(140, 45)
+layout_mode = 2
+text = "Назад на карту"

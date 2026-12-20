@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cs1h52cvfthau"]
+
+[ext_resource type="Texture2D" uid="uid://b0s8jv0ylp7ya" path="res://locations/settings_bg.png" id="2_bg"]
+
+[node name="SettingsMenu" type="Control" unique_id=885523835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1249763485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="SoundBlock" type="Control" parent="." unique_id=1692027376]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MusicLabel" type="Label" parent="SoundBlock" unique_id=1898687543]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 313.0
+offset_right = 255.0
+offset_bottom = 343.0
+text = "Музыка"
+
+[node name="MusicSlider" type="HSlider" parent="SoundBlock" unique_id=882304200]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 318.0
+offset_right = 485.0
+offset_bottom = 338.0
+value = 80.0
+
+[node name="SfxLabel" type="Label" parent="SoundBlock" unique_id=1222342362]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 403.0
+offset_right = 255.0
+offset_bottom = 433.0
+text = "Эффекты"
+
+[node name="SfxSlider" type="HSlider" parent="SoundBlock" unique_id=113385703]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 408.0
+offset_right = 485.0
+offset_bottom = 428.0
+value = 80.0
+
+[node name="ScreenBlock" type="Control" parent="." unique_id=1722399814]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FullscreenCheck" type="CheckBox" parent="ScreenBlock" unique_id=1275385846]
+layout_mode = 0
+offset_left = 709.0
+offset_top = 299.0
+offset_right = 1041.0
+offset_bottom = 334.0
+text = "Полноэкранный режим"
+flat = true
+
+[node name="BtnBack" type="Button" parent="." unique_id=1090355258]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 624.0
+offset_right = 267.0
+offset_bottom = 659.0
+mouse_default_cursor_shape = 2
+text = "[ ← НАЗАД ]"
+flat = true

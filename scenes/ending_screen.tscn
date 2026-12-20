@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://cp053pog2ka1f"]
+
+[ext_resource type="Script" uid="uid://cp5xrqpb64xvu" path="res://scripts/ending_screen.gd" id="1_script"]
+
+[node name="EndingScreen" type="Control" unique_id=695124072]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1644011601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 1)
+
+[node name="DocumentPanel" type="PanelContainer" parent="." unique_id=1944678432]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -280.0
+offset_right = 380.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="DocumentPanel" unique_id=1755823810]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="DocumentPanel/Margin" unique_id=1435570208]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLabel" type="Label" parent="DocumentPanel/Margin/VBox" unique_id=1452784985]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.6, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "МИНИСТЕРСТВО ОБРАЗОВАНИЯ // СПЕЦИАЛЬНОСТЬ 09.02.07 ИСиП"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="DocumentPanel/Margin/VBox" unique_id=431692552]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="DocumentPanel/Margin/VBox" unique_id=1037546934]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "АТТЕСТАЦИОННАЯ ВЕДОМОСТЬ ДИПЛОМНОГО ПРОЕКТА"
+horizontal_alignment = 1
+
+[node name="ProjectNameLabel" type="Label" parent="DocumentPanel/Margin/VBox" unique_id=2031388957]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 22
+text = "ПРОЕКТ: «HOPE FOR RELEASE»"
+horizontal_alignment = 1
+
+[node name="DocDetails" type="Label" parent="DocumentPanel/Margin/VBox" unique_id=2117303738]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "Студент: Первокурсник (группа ИСП-101)
+Дисциплина: Архитектура систем и алгоритмизация
+Срок обучения: 4 курса (Полный цикл)"
+
+[node name="StatusInfo" type="Label" parent="DocumentPanel/Margin/VBox" unique_id=28829318]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "Статус компиляции: Ожидание финального решения аттестационной комиссии..."
+
+[node name="Stamp" type="Label" parent="." unique_id=1552738372]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -180.0
+offset_right = 300.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 50)
+theme_override_font_sizes/font_size = 24
+text = "[ РЕЛИЗ ДОПУЩЕН // СДАНО ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=2053919667]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -240.0
+offset_right = 480.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="DialogueBox" unique_id=1138305206]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="DialogueBox/Margin" unique_id=1484124175]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialogueBox/Margin/VBox" unique_id=488446607]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Рома"
+
+[node name="TextLabel" type="Label" parent="DialogueBox/Margin/VBox" unique_id=2017938627]
+custom_minimum_size = Vector2(800, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Текст реплики..."
+autowrap_mode = 3
+
+[node name="PromptLabel" type="Label" parent="DialogueBox/Margin/VBox" unique_id=1251153380]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "[ Кликните или нажмите Пробел ]"
+horizontal_alignment = 2
+
+[node name="ActionButton" type="Button" parent="." unique_id=1822909546]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -60.0
+offset_right = 220.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "[ ВЫЙТИ В РЕАЛЬНОСТЬ ]"

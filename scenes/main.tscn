@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://chny1g0vw12xk"]
+
+[ext_resource type="Script" uid="uid://c80gilmf3g8s3" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bnavtj6ql1gbk" path="res://scenes/title_screen.tscn" id="2_title"]
+[ext_resource type="PackedScene" uid="uid://cjyr52w5tfqan" path="res://scenes/intro_room.tscn" id="3_room"]
+[ext_resource type="PackedScene" uid="uid://dfag756hqjj3p" path="res://scenes/map_screen.tscn" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://b8qkko41gnto2" path="res://scenes/minigame_placeholder.tscn" id="5_minigame"]
+[ext_resource type="PackedScene" uid="uid://bs12navb6jk57" path="res://scenes/minigame_pony_hack.tscn" id="6_hack"]
+[ext_resource type="PackedScene" uid="uid://cp053pog2ka1f" path="res://scenes/ending_screen.tscn" id="7_ending"]
+[ext_resource type="PackedScene" uid="uid://dk7sr1ikygcn" path="res://scenes/minigame_data_flow.tscn" id="8_85g3d"]
+[ext_resource type="Shader" uid="uid://beryy6v8crx23" path="res://assets/crt_shader.gdshader" id="8_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("8_shader")
+shader_parameter/scanline_count = 360.0
+
+[node name="Main" type="Node" unique_id=1636762956]
+script = ExtResource("1_main")
+
+[node name="TitleScreen" parent="." unique_id=630584987 instance=ExtResource("2_title")]
+
+[node name="IntroRoom" parent="." unique_id=890204232 instance=ExtResource("3_room")]
+visible = false
+
+[node name="MapScreen" parent="." unique_id=1811871652 instance=ExtResource("4_map")]
+visible = false
+
+[node name="MinigamePlaceholder" parent="." unique_id=1522450297 instance=ExtResource("5_minigame")]
+visible = false
+
+[node name="PonyHackGame" parent="." unique_id=1830190406 instance=ExtResource("6_hack")]
+visible = false
+
+[node name="EndingScreen" parent="." unique_id=1933561946 instance=ExtResource("7_ending")]
+visible = false
+
+[node name="MinigameDataFlow" parent="." unique_id=1966589898 instance=ExtResource("8_85g3d")]
+visible = false
+
+[node name="CRT_Overlay" type="CanvasLayer" parent="." unique_id=336804948]
+layer = 100
+
+[node name="ShaderRect" type="ColorRect" parent="CRT_Overlay" unique_id=2323234]
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://cjyr52w5tfqan"]
+
+[ext_resource type="Script" uid="uid://b3x8asg7qmxtb" path="res://scripts/intro_room.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://blvm2cybm1iu7" path="res://scripts/player_topdown.gd" id="2_player"]
+[ext_resource type="SpriteFrames" uid="uid://c1gb2fr7pkkkd" path="res://assets/characters/player_frames.tres" id="3_frames"]
+[ext_resource type="Texture2D" uid="uid://debgc8ygon0od" path="res://locations/room_bg.png" id="4_bg"]
+[ext_resource type="Texture2D" uid="uid://dksjt6cfuukhw" path="res://locations/room_setup_step1.png" id="5_setup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(960, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(30, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk_solid"]
+size = Vector2(180, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(16, 10)
+
+[node name="IntroRoom" type="Node2D" unique_id=2082153804]
+script = ExtResource("1_room")
+
+[node name="VoidBackground" type="ColorRect" parent="." unique_id=1261073319]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.02, 0.03, 0.05, 1)
+
+[node name="RoomBackground" type="TextureRect" parent="." unique_id=1090854653]
+offset_left = 160.0
+offset_top = 90.0
+offset_right = 1120.0
+offset_bottom = 630.0
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RoomBorders" type="StaticBody2D" parent="." unique_id=913438528]
+
+[node name="TopWall" type="CollisionShape2D" parent="RoomBorders" unique_id=1019454840]
+position = Vector2(644, 119)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="RoomBorders" unique_id=1836430940]
+position = Vector2(637, 616)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="RoomBorders" unique_id=1886614508]
+position = Vector2(175, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="RoomBorders" unique_id=1064413656]
+position = Vector2(1105, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="DeskStaticCollision" type="CollisionShape2D" parent="RoomBorders" unique_id=610427971]
+position = Vector2(685, 151)
+shape = SubResource("RectangleShape2D_desk_solid")
+
+[node name="RoomFurniture" type="Sprite2D" parent="." unique_id=1656006407]
+position = Vector2(644, 131)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_setup")
+
+[node name="SocketArea" type="Area2D" parent="." unique_id=911713552]
+position = Vector2(490, 260)
+
+[node name="Collision" type="CollisionShape2D" parent="SocketArea" unique_id=1945083378]
+position = Vector2(34, -112)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="PCArea" type="Area2D" parent="." unique_id=84645448]
+position = Vector2(740, 250)
+
+[node name="Collision" type="CollisionShape2D" parent="PCArea" unique_id=1614091947]
+position = Vector2(-60, -68)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=406440544]
+position = Vector2(640, 440)
+scale = Vector2(2, 2)
+script = ExtResource("2_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=489087088]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
+
+[node name="Collision" type="CollisionShape2D" parent="Player" unique_id=1906927980]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_box")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2079710094]
+
+[node name="InteractionLabel" type="Label" parent="UI" unique_id=844974310]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 80.0
+offset_right = 300.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="PanelContainer" parent="UI" unique_id=1199144546]
+visible = false
+custom_minimum_size = Vector2(960, 200)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -230.0
+offset_right = 480.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="UI/DialogueBox" unique_id=467843355]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="UI/DialogueBox/Margin" unique_id=1631631863]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Portrait" type="TextureRect" parent="UI/DialogueBox/Margin/HBox" unique_id=1236174230]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="UI/DialogueBox/Margin/HBox" unique_id=1982797946]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Speaker" type="Label" parent="UI/DialogueBox/Margin/HBox/VBox" unique_id=931818610]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Text" type="Label" parent="UI/DialogueBox/Margin/HBox/VBox" unique_id=1428525788]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[connection signal="body_entered" from="SocketArea" to="." method="_on_cable_area_entered"]
+[connection signal="body_exited" from="SocketArea" to="." method="_on_area_exited"]
+[connection signal="body_entered" from="PCArea" to="." method="_on_pc_area_entered"]
+[connection signal="body_exited" from="PCArea" to="." method="_on_area_exited"]

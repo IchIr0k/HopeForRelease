@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bnavtj6ql1gbk"]
+
+[ext_resource type="Script" uid="uid://hh3k3kqjqh0v" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" uid="uid://d318tc3uivch0" path="res://assets/interface/menu_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b0iyo0ubk4fsn" path="res://assets/interface/settings_icon.png" id="3_settings"]
+[ext_resource type="PackedScene" uid="uid://cs1h52cvfthau" path="res://scenes/settings_menu.tscn" id="4_mgrm8"]
+[ext_resource type="Script" uid="uid://beqb0l6dat07x" path="res://scripts/settings_menu.gd" id="5_dc4i4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.02, 0.04, 0.08, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TitleScreen" type="Control" unique_id=498870437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1816248641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=245669778]
+custom_minimum_size = Vector2(400, 220)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnNewGame" type="Button" parent="ButtonsContainer" unique_id=1373387940]
+custom_minimum_size = Vector2(380, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Новая игра"
+
+[node name="BtnContinue" type="Button" parent="ButtonsContainer" unique_id=1412064664]
+custom_minimum_size = Vector2(380, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Продолжить"
+
+[node name="BtnQuit" type="Button" parent="ButtonsContainer" unique_id=1393156693]
+custom_minimum_size = Vector2(380, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Выход"
+
+[node name="BtnSettings" type="TextureButton" parent="." unique_id=144958255]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = -40.0
+grow_vertical = 0
+pivot_offset = Vector2(30, 30)
+texture_normal = ExtResource("3_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsMenu" parent="." unique_id=885523835 instance=ExtResource("4_mgrm8")]
+visible = false
+layout_mode = 1
+script = ExtResource("5_dc4i4")

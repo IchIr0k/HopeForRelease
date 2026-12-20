@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://be0s6wv8yljrk"]
+
+[sub_resource type="GDScript" id="GDScript_u7qvr"]
+script/source = "extends Control
+
+## Обработчик вступительного диалога Ксюши и Ромы с портретами
+signal dialogue_finished
+
+@onready var portrait_rect: TextureRect = $DialogBox/MarginContainer/MainHBox/Portrait
+@onready var speaker_name_label: Label = $DialogBox/MarginContainer/MainHBox/VBoxContainer/SpeakerName
+@onready var message_label: Label = $DialogBox/MarginContainer/MainHBox/VBoxContainer/Message
+@onready var next_button: Button = $DialogBox/MarginContainer/MainHBox/VBoxContainer/Buttons/NextButton
+@onready var skip_button: Button = $DialogBox/MarginContainer/MainHBox/VBoxContainer/Buttons/SkipButton
+
+# Сюда можно положить пути к реальным файлам, когда нарисуете портреты.
+# Пример: \"res://assets/characters/roma.png\"
+const PORTRAIT_ROMA: String = \"res://assets/characters/47f2b8475fbee2c6cfffdeb381b763a6.jpg\" 
+const PORTRAIT_KSYUSHA: String = \"res://assets/characters/e1f9ecb4-363c-41fb-afb6-c3623520bb3e.jpg\"
+
+var dialogue_lines: Array[Dictionary] = [
+	{
+		\"name\": \"Рома\",
+		\"color\": Color(\"#ff6b6b\"),
+		\"portrait\": PORTRAIT_ROMA,
+		\"text\": \"Ого! Куда это нас закинуло?! Вокруг сплошные светящиеся дорожки и летающие блоки... Похоже на материнскую плату гигантского сервера!\"
+	},
+	{
+		\"name\": \"Ксюша\",
+		\"color\": Color(\"#4ecdc4\"),
+		\"portrait\": PORTRAIT_KSYUSHA,
+		\"text\": \"Спокойно, Рома. Судя по сигнатуре окружения — это Архипелаг логики. Здесь алгоритмы обретают физическую форму.\"
+	},
+	{
+		\"name\": \"Рома\",
+		\"color\": Color(\"#ff6b6b\"),
+		\"portrait\": PORTRAIT_ROMA,
+		\"text\": \"А вон тот абитуриент впереди — кажется, наш новичок! Привет! Не паникуй, мы поможем выбраться!\"
+	},
+	{
+		\"name\": \"Ксюша\",
+		\"color\": Color(\"#4ecdc4\"),
+		\"portrait\": PORTRAIT_KSYUSHA,
+		\"text\": \"Центральная система дала сбой. Чтобы восстановить её, тебе не нужно зубрить синтаксис — важны логика, анализ связей и понимание сути ошибок.\"
+	},
+	{
+		\"name\": \"Рома\",
+		\"color\": Color(\"#ff6b6b\"),
+		\"portrait\": PORTRAIT_ROMA,
+		\"text\": \"Пройди курс испытаний, восстанови сектора, и мы сможем открыть портал домой. Давай взглянем на карту!\"
+	}
+]
+
+var current_line_index: int = 0
+
+func _ready() -> void:
+	next_button.pressed.connect(_on_next_pressed)
+	skip_button.pressed.connect(_finish_dialogue)
+	_display_current_line()
+
+func _display_current_line() -> void:
+	var line = dialogue_lines[current_line_index]
+	speaker_name_label.text = line[\"name\"]
+	speaker_name_label.add_theme_color_override(\"font_color\", line[\"color\"])
+	message_label.text = line[\"text\"]
+	
+	# Обновляем портрет
+	var portrait_path = line[\"portrait\"]
+	if portrait_path != \"\" and ResourceLoader.exists(portrait_path):
+		portrait_rect.texture = load(portrait_path)
+	else:
+		# Если спрайта ещё нет — показываем пустую рамку с цветом персонажа
+		portrait_rect.texture = null
+		portrait_rect.modulate = line[\"color\"]
+	
+	if current_line_index == dialogue_lines.size() - 1:
+		next_button.text = \"Открыть карту\"
+	else:
+		next_button.text = \"Далее\"
+
+func _on_next_pressed() -> void:
+	current_line_index += 1
+	if current_line_index < dialogue_lines.size():
+		_display_current_line()
+	else:
+		_finish_dialogue()
+
+func _finish_dialogue() -> void:
+	dialogue_finished.emit()
+"
+
+[node name="IntroDialogue" type="Control" unique_id=1294139120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_u7qvr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1452720418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 1)
+
+[node name="DialogBox" type="PanelContainer" parent="." unique_id=1274082931]
+custom_minimum_size = Vector2(960, 240)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -280.0
+offset_right = 480.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogBox" unique_id=510634342]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainHBox" type="HBoxContainer" parent="DialogBox/MarginContainer" unique_id=1127830316]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Portrait" type="TextureRect" parent="DialogBox/MarginContainer/MainHBox" unique_id=1595699560]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogBox/MarginContainer/MainHBox" unique_id=879789141]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SpeakerName" type="Label" parent="DialogBox/MarginContainer/MainHBox/VBoxContainer" unique_id=2009365521]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Персонаж"
+
+[node name="Message" type="Label" parent="DialogBox/MarginContainer/MainHBox/VBoxContainer" unique_id=1419229913]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Текст диалога..."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="DialogBox/MarginContainer/MainHBox/VBoxContainer" unique_id=1653077629]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="SkipButton" type="Button" parent="DialogBox/MarginContainer/MainHBox/VBoxContainer/Buttons" unique_id=720865418]
+custom_minimum_size = Vector2(110, 36)
+layout_mode = 2
+text = "Пропустить"
+
+[node name="NextButton" type="Button" parent="DialogBox/MarginContainer/MainHBox/VBoxContainer/Buttons" unique_id=1667339714]
+custom_minimum_size = Vector2(150, 36)
+layout_mode = 2
+text = "Далее"

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://dk7sr1ikygcn"]
+
+[ext_resource type="Script" uid="uid://c855xj244koty" path="res://scripts/minigame_data_flow.gd" id="1_script"]
+
+[node name="MinigameDataFlow" type="Control" unique_id=1966589898]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=697601447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.07, 0.12, 1)
+
+[node name="TopUI" type="Control" parent="." unique_id=1611581258]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="BtnBack" type="Button" parent="TopUI" unique_id=1884172568]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 25.0
+offset_right = 160.0
+offset_bottom = 65.0
+mouse_default_cursor_shape = 2
+text = "← На карту"
+
+[node name="StatusLabel" type="Label" parent="TopUI" unique_id=699504149]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 25.0
+offset_right = 300.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "КУРС 1: ПОТОКИ ДАННЫХ"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="TopUI" unique_id=1688716344]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 30.0
+offset_right = -40.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.3, 0.8, 1, 1)
+text = "Заполнено: 0 / 0"
+horizontal_alignment = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=202170891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -180.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardWrapper" type="Control" parent="CenterContainer" unique_id=1093534586]
+layout_mode = 2
+
+[node name="GridArea" type="Control" parent="CenterContainer/BoardWrapper" unique_id=1944057565]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBubble" type="PanelContainer" parent="." unique_id=1955293126]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -140.0
+offset_right = 380.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HintText" type="Label" parent="DialogueBubble" unique_id=1693035733]
+layout_mode = 2
+text = "Подсказка кураторов..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomUI" type="HBoxContainer" parent="." unique_id=1921033258]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -65.0
+offset_right = 160.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="BtnUndo" type="Button" parent="BottomUI" unique_id=542642403]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "[ Z ] Отмена"
+
+[node name="BtnReset" type="Button" parent="BottomUI" unique_id=1843900431]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "[ R ] Заново"
